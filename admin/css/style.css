@@ -1099,9 +1099,16 @@ h6.h1 {
   margin-right: 0;
   padding-bottom: 0;
   padding-top: 0;
+  display: flex;
+  align-items: center;
 }
 .header .top-navbar .navbar-header .navbar-brand .light-logo {
   display: none;
+}
+.header .top-navbar .navbar-header .navbar-brand .dark-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 .header .top-navbar .navbar-header .navbar-brand b {
   line-height: 60px;

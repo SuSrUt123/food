@@ -488,7 +488,7 @@ $order = mysqli_fetch_array($order_query);
             <!-- Footer Note -->
             <div style="text-align: center; color: #999; font-size: 13px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
                 <p><strong>Thank you for your order!</strong></p>
-                <p>For any queries, please contact us at billing@quickbites.com or call +977 9844084827</p>
+                <p>For any queries, please contact us at quickbites@gmail.com or call +977 9844084827</p>
                 <p style="margin-top: 10px; font-size: 11px;"</p>
             </div>
             

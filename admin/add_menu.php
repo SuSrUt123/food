@@ -17,11 +17,11 @@ if(isset($_POST['submit']))
 		  
 		
 		
-		if(empty($_POST['d_name'])||empty($_POST['about'])||$_POST['price']==''||$_POST['res_name']=='')
+		if(empty($_POST['d_name'])||empty($_POST['about'])||$_POST['price']==''||$_POST['res_name']==''||$_POST['res_name']=='--Select Restaurant--')
 		{	
 											$error = 	'<div class="alert alert-danger alert-dismissible fade show">
 																<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-																<strong>All fields Must be Fillup!</strong>
+																<strong>All fields Must be Fillup!</strong> Please select a restaurant.
 															</div>';
 									
 		
@@ -58,9 +58,16 @@ if(isset($_POST['submit']))
 												
 												
 				                                 
-												$sql = "INSERT INTO dishes(rs_id,title,slogan,price,img) VALUE('".$_POST['res_name']."','".$_POST['d_name']."','".$_POST['about']."','".$_POST['price']."','".$fnew."')";  // store the submited data ino the database :images
-												mysqli_query($db, $sql); 
-												move_uploaded_file($temp, $store);
+												$sql = "INSERT INTO dishes(rs_id,title,slogan,price,img) VALUES('".$_POST['res_name']."','".$_POST['d_name']."','".$_POST['about']."','".$_POST['price']."','".$fnew."')";  // store the submited data ino the database :images
+												$result = mysqli_query($db, $sql); 
+												if($result){
+													move_uploaded_file($temp, $store);
+												} else {
+													$error = '<div class="alert alert-danger alert-dismissible fade show">
+																<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+																<strong>Error!</strong> Failed to save menu item. Please try again.
+															</div>';
+												}
 			  
 													$success = 	'<div class="alert alert-success alert-dismissible fade show">
 																<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
@@ -131,9 +138,9 @@ if(isset($_POST['submit']))
          <div class="header">
             <nav class="navbar top-navbar navbar-expand-md navbar-light">
             <div class="navbar-header">
-                    <a class="navbar-brand" href="dashboard.php">
+                    <a class="navbar-brand" href="dashboard.php" style="display: flex; align-items: center; padding: 5px 15px;">
                         
-                        <span><img src="images/quick bites 1.png" alt="homepage" width="200" height="48" class="dark-logo" /></span>
+                        <span style="display: inline-block;"><img src="images/quick bites 1.png" alt="Quick Bites - Online Food Ordering" width="200" height="48" class="dark-logo" style="display: block;" onerror="this.onerror=null; this.src='images/quick bites.png';" /></span>
                     </a>
                 </div>
                 <div class="navbar-collapse">
